@@ -11,7 +11,7 @@ pub(crate) enum Error {
     GetManifest(PathBuf, Box<Error>),
     Glob(GlobError),
     Io(io::Error),
-    Metadata(serde_json::Error),
+    Metadata(sonic_rs::Error),
     Mismatch,
     NoWorkspaceManifest,
     Open(PathBuf, io::Error),

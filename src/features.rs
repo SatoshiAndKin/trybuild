@@ -55,7 +55,7 @@ fn try_find() -> Result<Vec<String>, Ignored> {
     }
 
     let build_json = fs::read_to_string(&json_matches[0])?;
-    let build: Build = serde_json::from_str(&build_json)?;
+    let build: Build = sonic_rs::from_str(&build_json)?;
     Ok(build.features)
 }
 
@@ -125,7 +125,7 @@ fn try_find_legacy_build_dir_layout() -> Result<Vec<String>, Ignored> {
     }
 
     let build_json = fs::read_to_string(&json_matches[0])?;
-    let build: Build = serde_json::from_str(&build_json)?;
+    let build: Build = sonic_rs::from_str(&build_json)?;
     Ok(build.features)
 }
 
@@ -139,5 +139,5 @@ where
     D: Deserializer<'de>,
 {
     let json = String::deserialize(deserializer)?;
-    serde_json::from_str(&json).map_err(de::Error::custom)
+    sonic_rs::from_str(&json).map_err(de::Error::custom)
 }

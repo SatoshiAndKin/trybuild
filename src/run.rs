@@ -672,7 +672,7 @@ fn parse_cargo_json(
             // a short-lived bug.
             continue;
         }
-        if let Ok(de) = serde_json::from_str::<CargoMessage>(message) {
+        if let Ok(de) = sonic_rs::from_str::<CargoMessage>(message) {
             if de.message.level != "failure-note" {
                 let src_path = CanonicalPath::new(&de.target.src_path);
                 let Some((name, test)) = path_map.get(&src_path) else {
