@@ -23,7 +23,7 @@ dissimilar = { version = "1.0", optional = true }
 glob = "0.3"
 serde = "1.0.194"
 serde_derive = "1.0.194"
-serde_json = "1.0.110"
+sonic-rs = "0.5.12"
 target-tuple = "1.0"
 termcolor = "1.0.4"
 toml = "1"

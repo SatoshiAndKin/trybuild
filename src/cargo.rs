@@ -218,7 +218,7 @@ pub(crate) fn metadata() -> Result<Metadata> {
         .output()
         .map_err(Error::Cargo)?;
 
-    serde_json::from_slice(&output.stdout).map_err(|err| {
+    sonic_rs::from_slice(&output.stdout).map_err(|err| {
         print!("{}", String::from_utf8_lossy(&output.stderr));
         Error::Metadata(err)
     })
