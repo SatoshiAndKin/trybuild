@@ -14,6 +14,10 @@ permissions:
 env:
   RUSTFLAGS: -Dwarnings
 
+concurrency:
+  group: pr-ci-ci.yml-${{ github.event_name }}-${{ github.event.pull_request.number || (github.event_name == 'push' && github.ref_type == 'branch' && github.run_attempt == '1' && github.ref) || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   pre_ci:
     uses: dtolnay/.github/.github/workflows/pre_ci.yml@master
